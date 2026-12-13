@@ -130,6 +130,97 @@
             color: #2563EB;
         }
 
+        .protein-hero {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #F8FAFC;
+            isolation: isolate;
+        }
+
+        .protein-hero-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            clip-path: polygon(
+                0 62%, 17% 62%, 17% 56%, 20% 56%, 20% 53%,
+                35% 53%, 35% 39%, 40% 39%, 40% 33%, 47% 33%,
+                47% 28%, 54% 28%, 54% 31%, 63% 31%, 63% 25%,
+                70% 25%, 70% 17%, 74% 17%, 74% 12%, 78% 12%,
+                78% 17%, 86% 17%, 86% 12%, 90% 12%, 90% 16%,
+                95% 16%, 95% 22%, 100% 22%, 100% 100%,
+                46% 100%, 46% 88%, 43% 88%, 43% 82%,
+                40% 82%, 40% 85%, 37% 85%, 37% 100%, 0 100%
+            );
+        }
+
+        .protein-hero-copy {
+            position: absolute;
+            z-index: 2;
+            top: 14%;
+            left: 5%;
+            max-width: 34%;
+            color: #151515;
+            font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+        }
+
+        .protein-hero-copy h1 {
+            font-size: clamp(2rem, 5vw, 4.25rem);
+            font-weight: 400;
+            line-height: 1.02;
+            letter-spacing: -0.055em;
+        }
+
+        .protein-hero-copy p {
+            margin-top: clamp(1.25rem, 3.5vw, 3rem);
+            font-size: clamp(1rem, 2.4vw, 2rem);
+            font-weight: 500;
+            letter-spacing: -0.04em;
+        }
+
+        .protein-hero-pixels {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .protein-pixel {
+            position: absolute;
+            width: clamp(18px, 3.7vw, 54px);
+            aspect-ratio: 1;
+            background: #F8FAFC;
+        }
+
+        .protein-pixel--blue {
+            background: #a7b6c0;
+        }
+
+        .protein-pixel--one { left: 37%; top: 28%; }
+        .protein-pixel--two { left: 39%; top: 23%; }
+        .protein-pixel--three { left: 43%; top: 19%; }
+        .protein-pixel--four { left: 69%; top: 17%; }
+        .protein-pixel--five { left: 73%; top: 10%; }
+        .protein-pixel--six { left: 78%; top: 14%; }
+        .protein-pixel--seven { left: 85%; top: 10%; }
+        .protein-pixel--eight { left: 91%; top: 19%; }
+        .protein-pixel--nine { left: 86%; top: 57%; }
+        .protein-pixel--ten { left: 89%; top: 62%; }
+        .protein-pixel--eleven { left: 92%; top: 70%; }
+        .protein-pixel--twelve { left: 74%; top: 78%; }
+        .protein-pixel--thirteen { left: 70%; top: 83%; }
+        .protein-pixel--fourteen { left: 48%; top: 88%; }
+        .protein-pixel--fifteen { left: 44%; top: 82%; }
+        .protein-pixel--sixteen { left: 35%; top: 52%; }
+        .protein-pixel--seventeen { left: 0; top: 58%; }
+        .protein-pixel--eighteen { left: 3.7%; top: 62%; }
+        .protein-pixel--nineteen { left: 7.4%; top: 58%; }
+        .protein-pixel--twenty { left: 40%; top: 10%; }
+        .protein-pixel--twenty-one { left: 44%; top: 6%; }
+
         /* --- ECRÃ DE INTRODUÇÃO (PRETO AZUL-ESCURO) --- */
         #intro-screen {
             position: fixed;
@@ -251,6 +342,39 @@
             </div>
         </div>
     </header>
+
+    <main>
+        <section class="protein-hero" aria-labelledby="protein-hero-title">
+            <img class="protein-hero-image" src="/assets/protein-blue.jpeg" alt="Ilustração azul de uma proteína com uma estrutura molecular">
+            <div class="protein-hero-pixels" aria-hidden="true">
+                <span class="protein-pixel protein-pixel--blue protein-pixel--one"></span>
+                <span class="protein-pixel protein-pixel--blue protein-pixel--two"></span>
+                <span class="protein-pixel protein-pixel--three"></span>
+                <span class="protein-pixel protein-pixel--four"></span>
+                <span class="protein-pixel protein-pixel--blue protein-pixel--five"></span>
+                <span class="protein-pixel protein-pixel--six"></span>
+                <span class="protein-pixel protein-pixel--blue protein-pixel--seven"></span>
+                <span class="protein-pixel protein-pixel--eight"></span>
+                <span class="protein-pixel protein-pixel--nine"></span>
+                <span class="protein-pixel protein-pixel--ten"></span>
+                <span class="protein-pixel protein-pixel--eleven"></span>
+                <span class="protein-pixel protein-pixel--twelve"></span>
+                <span class="protein-pixel protein-pixel--thirteen"></span>
+                <span class="protein-pixel protein-pixel--fourteen"></span>
+                <span class="protein-pixel protein-pixel--fifteen"></span>
+                <span class="protein-pixel protein-pixel--sixteen"></span>
+                <span class="protein-pixel protein-pixel--seventeen"></span>
+                <span class="protein-pixel protein-pixel--eighteen"></span>
+                <span class="protein-pixel protein-pixel--nineteen"></span>
+                <span class="protein-pixel protein-pixel--blue protein-pixel--twenty"></span>
+                <span class="protein-pixel protein-pixel--blue protein-pixel--twenty-one"></span>
+            </div>
+            <div class="protein-hero-copy">
+                <h1 id="protein-hero-title">Título de exemplo</h1>
+                <p>Texto provisório</p>
+            </div>
+        </section>
+    </main>
 
     <!-- Ecrã de Entrada -->
     <div id="intro-screen">
