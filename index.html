@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,10 +14,94 @@
         }
 
         body {
+            min-height: 100vh;
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
             background-color: #F8FAFC;
             color: #0F172A;
             overflow-x: hidden;
+        }
+
+        .site-header {
+            position: relative;
+            z-index: 100;
+            height: 88px;
+            background: rgba(248, 250, 252, 0.96);
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .header-inner {
+            width: min(1180px, calc(100% - 48px));
+            height: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #0F172A;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 750;
+            letter-spacing: -0.35px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .main-nav a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a:focus-visible {
+            color: #2563EB;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 20px;
+            border-radius: 10px;
+            background: #2563EB;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .cta-button:hover,
+        .cta-button:focus-visible {
+            background: #1D4ED8;
+            transform: translateY(-1px);
         }
 
         /* --- ECRÃ DE INTRODUÇÃO (PRETO AZUL-ESCURO) --- */
@@ -88,9 +172,64 @@
             20%, 85% { opacity: 1; }
             90%, 100% { opacity: 0; }
         }
+
+        @media (max-width: 760px) {
+            .site-header {
+                height: 76px;
+            }
+
+            .header-inner {
+                width: min(100% - 32px, 1180px);
+            }
+
+            .brand-logo {
+                width: 42px;
+                height: 42px;
+            }
+
+            .brand-name {
+                display: none;
+            }
+
+            .header-actions {
+                gap: 16px;
+            }
+
+            .main-nav {
+                gap: 16px;
+            }
+
+            .main-nav a:nth-child(2),
+            .main-nav a:nth-child(3) {
+                display: none;
+            }
+
+            .cta-button {
+                min-height: 40px;
+                padding: 0 14px;
+            }
+        }
     </style>
 </head>
 <body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/" aria-label="BigDimension home">
+                <img class="brand-logo" src="/favicon.png?v=3" alt="BigDimension logo">
+                <span class="brand-name">BigDimension</span>
+            </a>
+
+            <div class="header-actions">
+                <nav class="main-nav" aria-label="Primary navigation">
+                    <a href="#about">About</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <a class="cta-button" href="#get-started">Get started</a>
+            </div>
+        </div>
+    </header>
 
     <!-- Ecrã de Entrada -->
     <div id="intro-screen">
@@ -169,7 +308,6 @@
             const zDepth = Math.sin(angle);
             const electronRadius = 4.2 + zDepth * 1.1;
 
-            // Órbitas de trás: a exterior é mais discreta e não tem eletrão.
             drawPixelOrbit(false, outerOrbitRadiusX, outerOrbitRadiusY, outerOrbitTiltAngle, 0.2);
             drawPixelOrbit(false, orbitRadiusX, orbitRadiusY, tiltAngle, 0.35);
 
