@@ -227,15 +227,6 @@
             line-height: 1.75;
         }
 
-        .about-image {
-            display: block;
-            width: 100%;
-            height: clamp(320px, 52vw, 680px);
-            object-fit: cover;
-            object-position: center 48%;
-            background: #0B1220;
-        }
-
         /* --- ECRÃ DE INTRODUÇÃO (PRETO AZUL-ESCURO) --- */
         #intro-screen {
             position: fixed;
@@ -376,9 +367,6 @@
                 margin-bottom: 16px;
             }
 
-            .about-image {
-                height: clamp(280px, 72vw, 460px);
-            }
         }
     </style>
 </head>
@@ -403,7 +391,7 @@
 
     <main>
         <section class="protein-hero" aria-labelledby="protein-hero-title">
-            <img class="protein-hero-image" src="/assets/protein-blue.jpeg" alt="Ilustração azul de uma proteína com uma estrutura molecular">
+            <img class="protein-hero-image" src="/assets/galaxy.jpeg" alt="A spiral galaxy seen edge-on in space">
             <div class="protein-hero-copy">
                 <h1 id="protein-hero-title">The BigDimension Project</h1>
                 <p>Unfolding structural behaviors and systemic patterns in physics and computation.</p>
@@ -423,12 +411,6 @@
                         easier to understand.
                     </p>
                 </div>
-                <img
-                    class="about-image"
-                    src="/assets/galaxy.jpeg"
-                    alt="A wide view of a spiral galaxy and the surrounding star field"
-                    loading="lazy"
-                >
             </div>
         </section>
     </main>
