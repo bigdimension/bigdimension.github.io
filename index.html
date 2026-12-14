@@ -92,7 +92,7 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            object-fit: cover;
+            object-fit: fill;
         }
 
         .header-actions {
@@ -135,7 +135,8 @@
             width: 100%;
             aspect-ratio: 16 / 9;
             overflow: hidden;
-            background: #F8FAFC;
+            container-type: inline-size;
+            background: #080F19;
             isolation: isolate;
         }
 
@@ -144,7 +145,9 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: fill;
+            object-fit: cover;
+            object-position: center;
+            filter: brightness(0.9) saturate(0.9);
             clip-path: polygon(
                 0 62%, 17% 62%, 17% 56%, 20% 56%, 20% 53%,
                 35% 53%, 35% 39%, 40% 39%, 40% 33%, 47% 33%,
@@ -162,9 +165,10 @@
             z-index: 2;
             top: 14%;
             left: 5%;
-            max-width: 34%;
-            color: #151515;
+            max-width: 38%;
+            color: #F8FAFC;
             font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+            text-shadow: 0 2px 24px rgba(4, 10, 20, 0.28);
         }
 
         .protein-hero-copy h1 {
@@ -190,44 +194,36 @@
 
         .protein-pixel {
             position: absolute;
-            width: clamp(18px, 3.7vw, 54px);
+            width: clamp(16px, 2.6vw, 38px);
             aspect-ratio: 1;
-            background: #F8FAFC;
+            background-image: url('/assets/galaxy.jpeg');
+            background-repeat: no-repeat;
+            background-size: 100cqw 56.25cqw;
+            background-position: calc(-1 * var(--pixel-x)) calc(-1 * var(--pixel-y));
+            filter: brightness(0.9) saturate(0.9);
         }
 
-        .protein-pixel--blue {
-            background: #a7b6c0;
-        }
-
-        .protein-pixel--magenta {
-            background: #FF0070;
-        }
-
-        .protein-pixel--cyan {
-            background: #00C9FF;
-        }
-
-        .protein-pixel--one { left: 37%; top: 28%; }
-        .protein-pixel--two { left: 39%; top: 23%; }
-        .protein-pixel--three { left: 43%; top: 19%; }
-        .protein-pixel--four { left: 69%; top: 17%; }
-        .protein-pixel--five { left: 73%; top: 10%; }
-        .protein-pixel--six { left: 78%; top: 14%; }
-        .protein-pixel--seven { left: 85%; top: 10%; }
-        .protein-pixel--eight { left: 91%; top: 19%; }
-        .protein-pixel--nine { left: 86%; top: 57%; }
-        .protein-pixel--ten { left: 89%; top: 62%; }
-        .protein-pixel--eleven { left: 92%; top: 70%; }
-        .protein-pixel--twelve { left: 74%; top: 78%; }
-        .protein-pixel--thirteen { left: 70%; top: 83%; }
-        .protein-pixel--fourteen { left: 48%; top: 88%; }
-        .protein-pixel--fifteen { left: 44%; top: 82%; }
-        .protein-pixel--sixteen { left: 35%; top: 52%; }
-        .protein-pixel--seventeen { left: 0; top: 58%; }
-        .protein-pixel--eighteen { left: 3.7%; top: 62%; }
-        .protein-pixel--nineteen { left: 7.4%; top: 58%; }
-        .protein-pixel--twenty { left: 40%; top: 10%; }
-        .protein-pixel--twenty-one { left: 44%; top: 6%; }
+        .protein-pixel--one { left: 37%; top: 28%; --pixel-x: 37cqw; --pixel-y: 15.75cqw; }
+        .protein-pixel--two { left: 39%; top: 23%; --pixel-x: 39cqw; --pixel-y: 12.9375cqw; }
+        .protein-pixel--three { left: 43%; top: 19%; --pixel-x: 43cqw; --pixel-y: 10.6875cqw; }
+        .protein-pixel--four { left: 69%; top: 17%; --pixel-x: 69cqw; --pixel-y: 9.5625cqw; }
+        .protein-pixel--five { left: 73%; top: 10%; --pixel-x: 73cqw; --pixel-y: 5.625cqw; }
+        .protein-pixel--six { left: 78%; top: 14%; --pixel-x: 78cqw; --pixel-y: 7.875cqw; }
+        .protein-pixel--seven { left: 85%; top: 10%; --pixel-x: 85cqw; --pixel-y: 5.625cqw; }
+        .protein-pixel--eight { left: 91%; top: 19%; --pixel-x: 91cqw; --pixel-y: 10.6875cqw; }
+        .protein-pixel--nine { left: 86%; top: 57%; --pixel-x: 86cqw; --pixel-y: 32.0625cqw; }
+        .protein-pixel--ten { left: 89%; top: 62%; --pixel-x: 89cqw; --pixel-y: 34.875cqw; }
+        .protein-pixel--eleven { left: 92%; top: 70%; --pixel-x: 92cqw; --pixel-y: 39.375cqw; }
+        .protein-pixel--twelve { left: 74%; top: 78%; --pixel-x: 74cqw; --pixel-y: 43.875cqw; }
+        .protein-pixel--thirteen { left: 70%; top: 83%; --pixel-x: 70cqw; --pixel-y: 46.6875cqw; }
+        .protein-pixel--fourteen { left: 48%; top: 88%; --pixel-x: 48cqw; --pixel-y: 49.5cqw; }
+        .protein-pixel--fifteen { left: 44%; top: 82%; --pixel-x: 44cqw; --pixel-y: 46.125cqw; }
+        .protein-pixel--sixteen { left: 35%; top: 52%; --pixel-x: 35cqw; --pixel-y: 29.25cqw; }
+        .protein-pixel--seventeen { left: 0; top: 58%; --pixel-x: 0cqw; --pixel-y: 32.625cqw; }
+        .protein-pixel--eighteen { left: 3.7%; top: 62%; --pixel-x: 3.7cqw; --pixel-y: 34.875cqw; }
+        .protein-pixel--nineteen { left: 7.4%; top: 58%; --pixel-x: 7.4cqw; --pixel-y: 32.625cqw; }
+        .protein-pixel--twenty { left: 40%; top: 10%; --pixel-x: 40cqw; --pixel-y: 5.625cqw; }
+        .protein-pixel--twenty-one { left: 44%; top: 6%; --pixel-x: 44cqw; --pixel-y: 3.375cqw; }
 
         /* --- ECRÃ DE INTRODUÇÃO (PRETO AZUL-ESCURO) --- */
         #intro-screen {
@@ -329,6 +325,22 @@
             .main-nav a:nth-child(3) {
                 display: none;
             }
+
+            .protein-hero-copy {
+                top: 12%;
+                left: 24px;
+                max-width: 52%;
+            }
+
+            .protein-hero-copy h1 {
+                font-size: clamp(1.5rem, 7.2vw, 2.2rem);
+            }
+
+            .protein-hero-copy p {
+                margin-top: 0.75rem;
+                font-size: clamp(0.8rem, 3.3vw, 1rem);
+                line-height: 1.35;
+            }
         }
     </style>
 </head>
@@ -353,22 +365,22 @@
 
     <main>
         <section class="protein-hero" aria-labelledby="protein-hero-title">
-            <img class="protein-hero-image" src="/assets/protein-blue.jpeg" alt="Ilustração azul de uma proteína com uma estrutura molecular">
+            <img class="protein-hero-image" src="/assets/galaxy.jpeg" alt="A spiral galaxy seen edge-on in space">
             <div class="protein-hero-pixels" aria-hidden="true">
-                <span class="protein-pixel protein-pixel--magenta protein-pixel--one"></span>
-                <span class="protein-pixel protein-pixel--cyan protein-pixel--two"></span>
-                <span class="protein-pixel protein-pixel--magenta protein-pixel--three"></span>
+                <span class="protein-pixel protein-pixel--one"></span>
+                <span class="protein-pixel protein-pixel--two"></span>
+                <span class="protein-pixel protein-pixel--three"></span>
                 <span class="protein-pixel protein-pixel--four"></span>
                 <span class="protein-pixel protein-pixel--blue protein-pixel--five"></span>
                 <span class="protein-pixel protein-pixel--six"></span>
-                <span class="protein-pixel protein-pixel--magenta protein-pixel--seven"></span>
+                <span class="protein-pixel protein-pixel--seven"></span>
                 <span class="protein-pixel protein-pixel--eight"></span>
                 <span class="protein-pixel protein-pixel--nine"></span>
                 <span class="protein-pixel protein-pixel--ten"></span>
                 <span class="protein-pixel protein-pixel--eleven"></span>
                 <span class="protein-pixel protein-pixel--twelve"></span>
                 <span class="protein-pixel protein-pixel--thirteen"></span>
-                <span class="protein-pixel protein-pixel--cyan protein-pixel--fourteen"></span>
+                <span class="protein-pixel protein-pixel--fourteen"></span>
                 <span class="protein-pixel protein-pixel--fifteen"></span>
                 <span class="protein-pixel protein-pixel--sixteen"></span>
                 <span class="protein-pixel protein-pixel--seventeen"></span>
