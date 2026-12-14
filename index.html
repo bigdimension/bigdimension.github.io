@@ -135,7 +135,7 @@
             width: 100%;
             aspect-ratio: 16 / 9;
             overflow: hidden;
-            background: #F8FAFC;
+            background: #0B1220;
             isolation: isolate;
         }
 
@@ -144,90 +144,97 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: fill;
-            clip-path: polygon(
-                0 62%, 17% 62%, 17% 56%, 20% 56%, 20% 53%,
-                35% 53%, 35% 39%, 40% 39%, 40% 33%, 47% 33%,
-                47% 28%, 54% 28%, 54% 31%, 63% 31%, 63% 25%,
-                70% 25%, 70% 17%, 74% 17%, 74% 12%, 78% 12%,
-                78% 17%, 86% 17%, 86% 12%, 90% 12%, 90% 16%,
-                95% 16%, 95% 22%, 100% 22%, 100% 100%,
-                46% 100%, 46% 88%, 43% 88%, 43% 82%,
-                40% 82%, 40% 85%, 37% 85%, 37% 100%, 0 100%
-            );
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .protein-hero::after {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(90deg, rgba(5, 13, 27, 0.82) 0%, rgba(5, 13, 27, 0.56) 42%, rgba(5, 13, 27, 0.04) 100%);
+            content: "";
         }
 
         .protein-hero-copy {
             position: absolute;
             z-index: 2;
-            top: 14%;
-            left: 5%;
-            max-width: 34%;
-            color: #151515;
+            top: 50%;
+            left: max(24px, calc((100% - 1180px) / 2));
+            max-width: min(600px, 52%);
+            color: #FFFFFF;
             font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+            transform: translateY(-50%);
         }
 
         .protein-hero-copy h1 {
-            font-size: clamp(2rem, 5vw, 4.25rem);
+            font-size: clamp(2.75rem, 6vw, 5.75rem);
             font-weight: 400;
-            line-height: 1.02;
+            line-height: 0.98;
             letter-spacing: -0.055em;
         }
 
         .protein-hero-copy p {
-            margin-top: clamp(1.25rem, 3.5vw, 3rem);
-            font-size: clamp(1rem, 2.4vw, 2rem);
+            max-width: 540px;
+            margin-top: clamp(1.25rem, 2.5vw, 2rem);
+            font-size: clamp(1.1rem, 2vw, 1.65rem);
             font-weight: 500;
-            letter-spacing: -0.04em;
+            line-height: 1.55;
         }
 
-        .protein-hero-pixels {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
+        .about-section {
+            scroll-margin-top: 24px;
+            padding: clamp(80px, 10vw, 144px) 24px;
+            background: #FFFFFF;
         }
 
-        .protein-pixel {
-            position: absolute;
-            width: clamp(18px, 3.7vw, 54px);
-            aspect-ratio: 1;
-            background: #F8FAFC;
+        .about-inner {
+            width: min(1280px, 100%);
+            margin: 0 auto;
         }
 
-        .protein-pixel--blue {
-            background: #a7b6c0;
+        .about-heading {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
+            align-items: end;
+            gap: clamp(40px, 8vw, 112px);
+            margin-bottom: clamp(36px, 5vw, 64px);
         }
 
-        .protein-pixel--magenta {
-            background: #FF0070;
+        .about-eyebrow {
+            margin-bottom: 20px;
+            color: #2563EB;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
         }
 
-        .protein-pixel--cyan {
-            background: #00C9FF;
+        .about-heading h2 {
+            max-width: 720px;
+            font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+            font-size: clamp(2.75rem, 6vw, 5.5rem);
+            font-weight: 400;
+            line-height: 0.98;
+            letter-spacing: -0.06em;
         }
 
-        .protein-pixel--one { left: 37%; top: 28%; }
-        .protein-pixel--two { left: 39%; top: 23%; }
-        .protein-pixel--three { left: 43%; top: 19%; }
-        .protein-pixel--four { left: 69%; top: 17%; }
-        .protein-pixel--five { left: 73%; top: 10%; }
-        .protein-pixel--six { left: 78%; top: 14%; }
-        .protein-pixel--seven { left: 85%; top: 10%; }
-        .protein-pixel--eight { left: 91%; top: 19%; }
-        .protein-pixel--nine { left: 86%; top: 57%; }
-        .protein-pixel--ten { left: 89%; top: 62%; }
-        .protein-pixel--eleven { left: 92%; top: 70%; }
-        .protein-pixel--twelve { left: 74%; top: 78%; }
-        .protein-pixel--thirteen { left: 70%; top: 83%; }
-        .protein-pixel--fourteen { left: 48%; top: 88%; }
-        .protein-pixel--fifteen { left: 44%; top: 82%; }
-        .protein-pixel--sixteen { left: 35%; top: 52%; }
-        .protein-pixel--seventeen { left: 0; top: 58%; }
-        .protein-pixel--eighteen { left: 3.7%; top: 62%; }
-        .protein-pixel--nineteen { left: 7.4%; top: 58%; }
-        .protein-pixel--twenty { left: 40%; top: 10%; }
-        .protein-pixel--twenty-one { left: 44%; top: 6%; }
+        .about-description {
+            max-width: 520px;
+            padding-bottom: 4px;
+            color: #475569;
+            font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+            line-height: 1.75;
+        }
+
+        .about-image {
+            display: block;
+            width: 100%;
+            height: clamp(320px, 52vw, 680px);
+            object-fit: cover;
+            object-position: center 48%;
+            background: #0B1220;
+        }
 
         /* --- ECRÃ DE INTRODUÇÃO (PRETO AZUL-ESCURO) --- */
         #intro-screen {
@@ -322,12 +329,55 @@
             }
 
             .main-nav {
-                gap: 16px;
+                gap: 12px;
             }
 
-            .main-nav a:nth-child(2),
-            .main-nav a:nth-child(3) {
-                display: none;
+            .main-nav a {
+                font-size: 0.875rem;
+            }
+
+            .protein-hero {
+                min-height: 620px;
+                aspect-ratio: auto;
+            }
+
+            .protein-hero-image {
+                object-position: 58% center;
+            }
+
+            .protein-hero-copy {
+                top: auto;
+                right: 24px;
+                bottom: 48px;
+                left: 24px;
+                max-width: 560px;
+                transform: none;
+            }
+
+            .protein-hero-copy h1 {
+                font-size: clamp(2.75rem, 12vw, 4rem);
+            }
+
+            .protein-hero-copy p {
+                font-size: 1.125rem;
+            }
+
+            .about-section {
+                padding: 76px 24px;
+            }
+
+            .about-heading {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                margin-bottom: 32px;
+            }
+
+            .about-eyebrow {
+                margin-bottom: 16px;
+            }
+
+            .about-image {
+                height: clamp(280px, 72vw, 460px);
             }
         }
     </style>
@@ -354,32 +404,31 @@
     <main>
         <section class="protein-hero" aria-labelledby="protein-hero-title">
             <img class="protein-hero-image" src="/assets/protein-blue.jpeg" alt="Ilustração azul de uma proteína com uma estrutura molecular">
-            <div class="protein-hero-pixels" aria-hidden="true">
-                <span class="protein-pixel protein-pixel--magenta protein-pixel--one"></span>
-                <span class="protein-pixel protein-pixel--cyan protein-pixel--two"></span>
-                <span class="protein-pixel protein-pixel--magenta protein-pixel--three"></span>
-                <span class="protein-pixel protein-pixel--four"></span>
-                <span class="protein-pixel protein-pixel--blue protein-pixel--five"></span>
-                <span class="protein-pixel protein-pixel--six"></span>
-                <span class="protein-pixel protein-pixel--magenta protein-pixel--seven"></span>
-                <span class="protein-pixel protein-pixel--eight"></span>
-                <span class="protein-pixel protein-pixel--nine"></span>
-                <span class="protein-pixel protein-pixel--ten"></span>
-                <span class="protein-pixel protein-pixel--eleven"></span>
-                <span class="protein-pixel protein-pixel--twelve"></span>
-                <span class="protein-pixel protein-pixel--thirteen"></span>
-                <span class="protein-pixel protein-pixel--cyan protein-pixel--fourteen"></span>
-                <span class="protein-pixel protein-pixel--fifteen"></span>
-                <span class="protein-pixel protein-pixel--sixteen"></span>
-                <span class="protein-pixel protein-pixel--seventeen"></span>
-                <span class="protein-pixel protein-pixel--eighteen"></span>
-                <span class="protein-pixel protein-pixel--nineteen"></span>
-                <span class="protein-pixel protein-pixel--blue protein-pixel--twenty"></span>
-                <span class="protein-pixel protein-pixel--blue protein-pixel--twenty-one"></span>
-            </div>
             <div class="protein-hero-copy">
                 <h1 id="protein-hero-title">The BigDimension Project</h1>
                 <p>Unfolding structural behaviors and systemic patterns in physics and computation.</p>
+            </div>
+        </section>
+
+        <section class="about-section" id="about" aria-labelledby="about-title">
+            <div class="about-inner">
+                <div class="about-heading">
+                    <div>
+                        <p class="about-eyebrow">About BigDimension</p>
+                        <h2 id="about-title">Seeing patterns across scales.</h2>
+                    </div>
+                    <p class="about-description">
+                        BigDimension explores structural behavior and systemic patterns in physics
+                        and computation — looking for the connections that help make complex systems
+                        easier to understand.
+                    </p>
+                </div>
+                <img
+                    class="about-image"
+                    src="/assets/galaxy.jpeg"
+                    alt="A wide view of a spiral galaxy and the surrounding star field"
+                    loading="lazy"
+                >
             </div>
         </section>
     </main>
