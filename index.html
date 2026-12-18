@@ -138,12 +138,45 @@
             background: #FFFFFF;
         }
 
+        .galaxy-figure {
+            position: relative;
+            width: min(1200px, calc(100% - 80px));
+            margin-top: clamp(48px, 7vw, 88px);
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
         .protein-hero-image {
             display: block;
-            width: min(1200px, calc(100% - 80px));
+            width: 100%;
             height: auto;
-            margin-top: clamp(48px, 7vw, 88px);
-            border-radius: 24px;
+        }
+
+        .galaxy-credit {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            max-width: calc(100% - 32px);
+            padding: 8px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 6px;
+            background: rgba(45, 49, 56, 0.82);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 180ms ease;
+        }
+
+        .galaxy-figure:hover .galaxy-credit,
+        .galaxy-figure:focus-visible .galaxy-credit {
+            opacity: 1;
+        }
+
+        .galaxy-figure:focus-visible {
+            outline: 3px solid #2563EB;
+            outline-offset: 4px;
         }
 
         .protein-hero-copy {
@@ -285,10 +318,22 @@
                 padding: 64px 0 48px;
             }
 
-            .protein-hero-image {
+            .galaxy-figure {
                 width: calc(100% - 32px);
                 margin-top: 48px;
                 border-radius: 20px;
+            }
+
+            .galaxy-credit {
+                right: 10px;
+                bottom: 10px;
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (hover: none) {
+            .galaxy-credit {
+                opacity: 1;
             }
         }
     </style>
@@ -318,7 +363,10 @@
                 <h1 id="protein-hero-title">BigDimension</h1>
                 <p>Unfolding structural behaviors and systemic patterns in physics and computation.</p>
             </div>
-            <img class="protein-hero-image" src="/assets/galaxy.jpeg" alt="A spiral galaxy seen edge-on in space">
+            <figure class="galaxy-figure" tabindex="0">
+                <img class="protein-hero-image" src="/assets/galaxy.jpeg" alt="A spiral galaxy seen edge-on in space">
+                <figcaption class="galaxy-credit">NASA, ESA, J. Dalcanton et al. / Hubble (CC BY 4.0)</figcaption>
+            </figure>
         </section>
     </main>
 
