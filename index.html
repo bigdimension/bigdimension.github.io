@@ -133,7 +133,7 @@
         .protein-hero {
             position: relative;
             width: min(1440px, calc(100% - 80px));
-            min-height: clamp(500px, 48vw, 660px);
+            height: clamp(460px, 36vw, 620px);
             margin: 20px auto 0;
             border-radius: 32px;
             overflow: hidden;
@@ -144,17 +144,22 @@
         .protein-hero-image {
             position: absolute;
             inset: auto 0 0;
-            width: 100%;
-            height: 76%;
+            left: clamp(24px, 4vw, 56px);
+            width: calc(100% - clamp(48px, 8vw, 112px));
+            height: 72%;
             object-fit: cover;
             object-position: center 54%;
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 43%);
+            image-rendering: auto;
+            mask-image:
+                linear-gradient(to bottom, transparent 0%, #000 46%),
+                linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+            mask-composite: intersect;
         }
 
         .protein-hero-copy {
             position: absolute;
             z-index: 2;
-            top: 14%;
+            top: 20%;
             left: 50%;
             width: min(900px, calc(100% - 48px));
             transform: translateX(-50%);
@@ -189,25 +194,25 @@
 
         .protein-pixel {
             position: absolute;
-            width: clamp(12px, 1.8vw, 24px);
+            width: clamp(10px, 1.3vw, 18px);
             aspect-ratio: 1;
-            opacity: 0.9;
+            opacity: 0.76;
         }
 
         .protein-pixel--magenta { background: #ff007f; }
         .protein-pixel--cyan { background: #00d8ff; }
         .protein-pixel--blue { background: #2563eb; }
 
-        .protein-pixel--one { left: 5%; top: 61%; }
-        .protein-pixel--two { left: 8%; top: 68%; }
-        .protein-pixel--three { left: 13%; top: 77%; }
-        .protein-pixel--four { left: 23%; top: 86%; }
-        .protein-pixel--five { right: 7%; top: 57%; }
-        .protein-pixel--six { right: 11%; top: 66%; }
-        .protein-pixel--seven { right: 5%; top: 76%; }
-        .protein-pixel--eight { right: 20%; top: 87%; }
-        .protein-pixel--nine { left: 36%; top: 91%; }
-        .protein-pixel--ten { right: 36%; top: 90%; }
+        .protein-pixel--one { left: 3%; top: 56%; }
+        .protein-pixel--two { left: 5.5%; top: 66%; }
+        .protein-pixel--three { left: 3.5%; top: 76%; }
+        .protein-pixel--four { left: 6%; top: 86%; }
+        .protein-pixel--five { right: 3%; top: 56%; }
+        .protein-pixel--six { right: 5.5%; top: 66%; }
+        .protein-pixel--seven { right: 3.5%; top: 76%; }
+        .protein-pixel--eight { right: 6%; top: 86%; }
+        .protein-pixel--nine { left: 15%; top: 91%; }
+        .protein-pixel--ten { right: 15%; top: 91%; }
 
         /* --- ECRÃ DE INTRODUÇÃO (PRETO AZUL-ESCURO) --- */
         #intro-screen {
@@ -311,12 +316,12 @@
             }
 
             .protein-hero-copy {
-                top: 14%;
+                top: 16%;
                 width: calc(100% - 40px);
             }
 
             .protein-hero-copy h1 {
-                font-size: clamp(2.25rem, 10vw, 3.5rem);
+                font-size: clamp(2.4rem, 11vw, 3.5rem);
             }
 
             .protein-hero-copy p {
@@ -327,18 +332,17 @@
 
             .protein-hero {
                 width: calc(100% - 32px);
-                min-height: 540px;
+                height: 540px;
+                min-height: 0;
                 margin-top: 16px;
                 border-radius: 24px;
             }
 
             .protein-hero-image {
-                height: 62%;
+                height: 64%;
                 object-position: 54% center;
             }
 
-            .protein-pixel--four,
-            .protein-pixel--eight,
             .protein-pixel--nine,
             .protein-pixel--ten {
                 display: none;
@@ -381,7 +385,7 @@
                 <span class="protein-pixel protein-pixel--blue protein-pixel--ten"></span>
             </div>
             <div class="protein-hero-copy">
-                <h1 id="protein-hero-title">The BigDimension Project</h1>
+                <h1 id="protein-hero-title">BigDimension</h1>
                 <p>Unfolding structural behaviors and systemic patterns in physics and computation.</p>
             </div>
         </section>
