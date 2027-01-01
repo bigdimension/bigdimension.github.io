@@ -29,6 +29,15 @@
             scroll-padding-top: 88px;
         }
 
+        body[data-view="about"] .protein-hero,
+        body[data-view="home"] .about-section {
+            display: none;
+        }
+
+        body[data-view="about"] .about-section {
+            min-height: calc(100vh - 88px);
+        }
+
         .site-header {
             position: relative;
             z-index: 100;
@@ -494,6 +503,20 @@
         ctx.imageSmoothingEnabled = false;
 
         const introScreen = document.getElementById('intro-screen');
+        function updatePageView() {
+            const isAbout = window.location.hash === '#about';
+            document.body.dataset.view = isAbout ? 'about' : 'home';
+
+            if (isAbout) {
+                introScreen.classList.add('fade-out');
+            } else {
+                introScreen.classList.remove('fade-out');
+                startIntroTimer();
+            }
+        }
+
+        updatePageView();
+        window.addEventListener('hashchange', updatePageView);
         const centerX = Math.floor(canvas.width / 2);
         const centerY = Math.floor(canvas.height / 2);
 
@@ -574,6 +597,11 @@
         }
 
         function startIntroTimer() {
+            if (window.location.hash === '#about') {
+                introScreen.classList.add('fade-out');
+                return;
+            }
+
             clearTimeout(introTimer);
             introScreen.classList.remove('fade-out');
             const title = document.querySelector('.intro-title');
