@@ -323,6 +323,36 @@
             line-height: 1.65;
         }
 
+        .about-copy p strong {
+            color: #151515;
+            font-weight: 700;
+        }
+
+        .about-social {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            width: min(720px, 100%);
+            margin: clamp(64px, 8vw, 96px) auto 0;
+            padding-top: 28px;
+            border-top: 1px solid #E2E8F0;
+            font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+        }
+
+        .about-social a {
+            color: #334155;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 180ms ease;
+        }
+
+        .about-social a:hover,
+        .about-social a:focus-visible {
+            color: #2563EB;
+        }
+
         /* --- ECRÃ DE INTRODUÇÃO (PRETO AZUL-ESCURO) --- */
         #intro-screen {
             position: fixed;
@@ -489,6 +519,11 @@
             .about-copy section + section {
                 margin-top: 48px;
             }
+
+            .about-social {
+                gap: 14px 20px;
+                margin-top: 64px;
+            }
         }
 
         @media (hover: none) {
@@ -539,7 +574,7 @@
             <p class="about-mission">Our mission is to decode how matter moves to solve real-world problems.</p>
             <div class="about-copy">
                 <section aria-labelledby="about-introduction">
-                    <p id="about-introduction">BigDimension is an independent theoretical physics and computational research initiative. Our mission is to decode complex physical and biological systems by replacing brute-force computation with fundamental geometry and analytical precision.</p>
+                    <p id="about-introduction"><strong>BigDimension is an independent theoretical physics and computational research initiative. Our mission is to decode complex physical and biological systems by replacing brute-force computation with fundamental geometry and analytical precision.</strong></p>
                 </section>
                 <section aria-labelledby="about-approach">
                     <h3 id="about-approach">Our Approach</h3>
@@ -550,6 +585,12 @@
                     <p>By discretizing continuous motion and capturing underlying physical symmetries, we develop lightweight mathematical frameworks capable of predicting molecular and fluid dynamics at a fraction of traditional computational cost.</p>
                 </section>
             </div>
+            <nav class="about-social" aria-label="Social media">
+                <a href="https://www.instagram.com/big.dimension" target="_blank" rel="noopener noreferrer">Instagram: @big.dimension</a>
+                <a href="https://x.com/bigdimension_ai" target="_blank" rel="noopener noreferrer">Twitter: @bigdimension_ai</a>
+                <a href="https://www.youtube.com/@BigDimension" target="_blank" rel="noopener noreferrer">YouTube: @BigDimension</a>
+                <a href="https://github.com/bigdimension" target="_blank" rel="noopener noreferrer">GitHub: @bigdimension</a>
+            </nav>
         </section>
     </main>
 
