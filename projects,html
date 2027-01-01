@@ -18,7 +18,7 @@
             flex-direction: column;
             min-height: 100vh;
         }
-        /* Cabeçalho igual ao teu index.html */
+        /* Cabeçalho alinhado com a página principal */
         header {
             display: flex;
             justify-content: space-between;
@@ -46,7 +46,7 @@
             color: #0047AB;
             font-weight: 500;
         }
-        /* Conteúdo Central */
+        /* Secção Central */
         main {
             flex: 1;
             display: flex;
@@ -56,16 +56,38 @@
             text-align: center;
             padding: 40px 20px;
         }
-        .icon-wrapper {
-            margin-bottom: 24px;
-            animation: slowSpin 18s linear infinite;
+        /* Contentor do Ícone Desenhado */
+        .orbital-icon {
+            width: 84px;
+            height: 84px;
+            margin-bottom: 28px;
         }
-        @keyframes slowSpin {
+        .orbit-1 {
+            transform-origin: 42px 42px;
+            animation: spinRight 14s linear infinite;
+        }
+        .orbit-2 {
+            transform-origin: 42px 42px;
+            animation: spinLeft 18s linear infinite;
+        }
+        .core-pulse {
+            transform-origin: 42px 42px;
+            animation: pulseCore 3s ease-in-out infinite;
+        }
+        @keyframes spinRight {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
+        @keyframes spinLeft {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes pulseCore {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.75; }
+        }
         h1 {
-            font-size: 1.75rem;
+            font-size: 1.8rem;
             font-weight: 500;
             letter-spacing: -0.02em;
             margin-bottom: 12px;
@@ -74,20 +96,31 @@
         p {
             font-size: 1rem;
             color: #666666;
-            max-width: 420px;
-            line-height: 1.5;
-            margin-bottom: 32px;
+            max-width: 440px;
+            line-height: 1.6;
+            margin-bottom: 36px;
         }
-        .back-link {
+        .back-btn {
+            display: inline-block;
             font-size: 0.9rem;
+            font-weight: 500;
             color: #0047AB;
             text-decoration: none;
-            border-bottom: 1px solid transparent;
-            padding-bottom: 2px;
-            transition: border-color 0.2s;
+            padding: 10px 20px;
+            border: 1px solid rgba(0, 71, 171, 0.25);
+            border-radius: 6px;
+            transition: all 0.2s ease;
         }
-        .back-link:hover {
-            border-bottom-color: #0047AB;
+        .back-btn:hover {
+            background-color: #0047AB;
+            color: #FFFFFF;
+        }
+        /* Rodapé minimalista */
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 0.85rem;
+            color: #888888;
         }
         @media (max-width: 600px) {
             header { padding: 24px; }
@@ -106,21 +139,36 @@
     </header>
 
     <main>
-        <!-- Ícone SVG Geométrico / Orbital da BigDimension -->
-        <div class="icon-wrapper">
-            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://w3.org">
-                <circle cx="36" cy="36" r="4.5" fill="#0047AB"/>
-                <ellipse cx="36" cy="36" rx="28" ry="11" transform="rotate(30 36 36)" stroke="#0047AB" stroke-width="1.5" stroke-opacity="0.7"/>
-                <ellipse cx="36" cy="36" rx="28" ry="11" transform="rotate(150 36 36)" stroke="#0047AB" stroke-width="1.5" stroke-opacity="0.7"/>
-                <ellipse cx="36" cy="36" rx="28" ry="11" transform="rotate(90 36 36)" stroke="#111111" stroke-width="1.2" stroke-opacity="0.25" stroke-dasharray="3 3"/>
-            </svg>
-        </div>
+        <!-- Ícone Vetorial Geométrico (Núcleo + Órbitas + Partícula) -->
+        <svg class="orbital-icon" viewBox="0 0 84 84" fill="none">
+            <!-- Órbita exterior tracejada -->
+            <circle cx="42" cy="42" r="34" stroke="#111111" stroke-width="1" stroke-opacity="0.15" stroke-dasharray="3 4"/>
+            
+            <!-- Órbita 1 (Azul Cobalto) -->
+            <g class="orbit-1">
+                <ellipse cx="42" cy="42" rx="32" ry="12" transform="rotate(35 42 42)" stroke="#0047AB" stroke-width="1.5" stroke-opacity="0.75"/>
+                <circle cx="68" cy="60" r="2.5" fill="#0047AB"/>
+            </g>
+
+            <!-- Órbita 2 (Cruzada) -->
+            <g class="orbit-2">
+                <ellipse cx="42" cy="42" rx="32" ry="12" transform="rotate(-35 42 42)" stroke="#0047AB" stroke-width="1.5" stroke-opacity="0.45"/>
+                <circle cx="16" cy="60" r="2" fill="#111111" fill-opacity="0.6"/>
+            </g>
+
+            <!-- Núcleo Central -->
+            <circle class="core-pulse" cx="42" cy="42" r="5" fill="#0047AB"/>
+        </svg>
 
         <h1>No current projects</h1>
         <p>Our theoretical models and computational frameworks are currently under validation. Published research will appear here soon.</p>
         
-        <a href="index.html" class="back-link">&larr; Back to home</a>
+        <a href="index.html" class="back-btn">&larr; Back to home</a>
     </main>
+
+    <footer>
+        BigDimension Research Initiative
+    </footer>
 
 </body>
 </html>
