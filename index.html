@@ -286,6 +286,43 @@
             background: #2563EB;
         }
 
+        .about-mission {
+            max-width: 1040px;
+            margin: clamp(64px, 9vw, 112px) auto 0;
+            color: #151515;
+            font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+            font-size: clamp(2.25rem, 5vw, 4rem);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: -0.045em;
+        }
+
+        .about-copy {
+            width: min(720px, 100%);
+            margin: clamp(80px, 11vw, 140px) auto 0;
+            color: #334155;
+            text-align: left;
+        }
+
+        .about-copy section + section {
+            margin-top: clamp(48px, 7vw, 80px);
+        }
+
+        .about-copy h3 {
+            margin-bottom: 16px;
+            color: #151515;
+            font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.035em;
+        }
+
+        .about-copy p {
+            font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+            line-height: 1.65;
+        }
+
         /* --- ECRÃ DE INTRODUÇÃO (PRETO AZUL-ESCURO) --- */
         #intro-screen {
             position: fixed;
@@ -439,6 +476,19 @@
                 border-bottom-width: 10px;
                 border-left-width: 16px;
             }
+
+            .about-mission {
+                margin-top: 64px;
+                font-size: clamp(2rem, 8vw, 2.75rem);
+            }
+
+            .about-copy {
+                margin-top: 72px;
+            }
+
+            .about-copy section + section {
+                margin-top: 48px;
+            }
         }
 
         @media (hover: none) {
@@ -485,6 +535,20 @@
                     <source src="/202612172039%20(1)%20-%20editado.mp4" type="video/mp4">
                 </video>
                 <button class="about-video-play" id="about-video-play" type="button" aria-label="Play video on YouTube" data-youtube-url="https://youtu.be/LoHEjMY8t9Y"></button>
+            </div>
+            <p class="about-mission">Our mission is to decode how matter moves to solve real-world problems.</p>
+            <div class="about-copy">
+                <section aria-labelledby="about-introduction">
+                    <p id="about-introduction">BigDimension is an independent theoretical physics and computational research initiative. Our mission is to decode complex physical and biological systems by replacing brute-force computation with fundamental geometry and analytical precision.</p>
+                </section>
+                <section aria-labelledby="about-approach">
+                    <h3 id="about-approach">Our Approach</h3>
+                    <p>Modern simulation relies heavily on massive supercomputing power to approximate chaotic behavior. At BigDimension, we return to first principles.</p>
+                </section>
+                <section aria-labelledby="about-macro-micro">
+                    <h3 id="about-macro-micro">From Macro to Micro</h3>
+                    <p>By discretizing continuous motion and capturing underlying physical symmetries, we develop lightweight mathematical frameworks capable of predicting molecular and fluid dynamics at a fraction of traditional computational cost.</p>
+                </section>
             </div>
         </section>
     </main>
