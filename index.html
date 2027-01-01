@@ -29,12 +29,16 @@
             scroll-padding-top: 88px;
         }
 
-        body[data-view="about"] .protein-hero,
-        body[data-view="home"] .about-section {
+        .about-section {
+            display: none;
+        }
+
+        body[data-view="about"] .protein-hero {
             display: none;
         }
 
         body[data-view="about"] .about-section {
+            display: block;
             min-height: calc(100vh - 88px);
         }
 
@@ -503,6 +507,8 @@
         ctx.imageSmoothingEnabled = false;
 
         const introScreen = document.getElementById('intro-screen');
+        let introTimer;
+
         function updatePageView() {
             const isAbout = window.location.hash === '#about';
             document.body.dataset.view = isAbout ? 'about' : 'home';
@@ -527,7 +533,6 @@
         const outerOrbitRadiusY = 25;
         const outerOrbitTiltAngle = 0.65;
         let angle = 0;
-        let introTimer;
 
         function drawPixelSphere(cx, cy, radius, colorHighlight, colorMain, colorShadow) {
             const r = Math.round(radius);
