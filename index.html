@@ -33,12 +33,22 @@
             display: none;
         }
 
-        body[data-view="about"] .protein-hero {
+        body[data-view="about"] .protein-hero,
+        body[data-view="contact"] .protein-hero {
             display: none;
         }
 
         body[data-view="about"] .about-section {
             display: block;
+            min-height: calc(100vh - 88px);
+        }
+
+        .contact-section {
+            display: none;
+        }
+
+        body[data-view="contact"] .contact-section {
+            display: flex;
             min-height: calc(100vh - 88px);
         }
 
@@ -325,6 +335,8 @@
 
         .about-copy p strong {
             color: #151515;
+            font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+            font-size: 1.12em;
             font-weight: 700;
         }
 
@@ -361,6 +373,45 @@
             height: 20px;
             flex: 0 0 20px;
             fill: currentColor;
+        }
+
+        .contact-section {
+            flex-direction: column;
+            align-items: center;
+            padding: clamp(72px, 8vw, 112px) 24px clamp(80px, 10vw, 140px);
+            background: #FFFFFF;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            margin: 0;
+            color: #151515;
+            font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+            font-size: clamp(3rem, 7vw, 5.25rem);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.055em;
+        }
+
+        .contact-copy {
+            margin-top: clamp(48px, 6vw, 72px);
+            color: #334155;
+            font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+        }
+
+        .contact-copy p {
+            font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+            line-height: 1.6;
+        }
+
+        .contact-email {
+            display: inline-block;
+            margin-top: 20px;
+            color: #151515;
+            font-size: clamp(1.15rem, 2vw, 1.35rem);
+            font-weight: 600;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 5px;
         }
 
         /* --- ECRÃ DE INTRODUÇÃO (PRETO AZUL-ESCURO) --- */
@@ -534,6 +585,19 @@
                 gap: 14px 20px;
                 margin-top: 64px;
             }
+
+            .contact-section {
+                min-height: calc(100vh - 76px);
+                padding: 64px 16px 88px;
+            }
+
+            .contact-section h2 {
+                font-size: clamp(2.4rem, 11vw, 3.5rem);
+            }
+
+            .contact-copy {
+                margin-top: 40px;
+            }
         }
 
         @media (hover: none) {
@@ -606,13 +670,37 @@
                 </a>
                 <a href="http://www.youtube.com/@BigDimension" target="_blank" rel="noopener noreferrer">
                     <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L16 12l-6.4 3.6Z"/></svg>
-                    <span>YouTube: @BigDimension</span>
+                    <span>http://www.youtube.com/@BigDimension</span>
                 </a>
                 <a href="https://github.com/bigdimension" target="_blank" rel="noopener noreferrer">
                     <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.71 5.4-5.29 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
                     <span>GitHub: @bigdimension</span>
                 </a>
             </nav>
+        </section>
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact BigDimension</h2>
+            <div class="contact-copy">
+                <p>For research inquiries, scientific correspondence, or collaborations.</p>
+                <a class="contact-email" href="mailto:bigdimension.research@proton.me">bigdimension.research@proton.me</a>
+            </div>
+            <nav class="about-social" aria-label="Social media">
+                <a href="https://www.instagram.com/big.dimension/" target="_blank" rel="noopener noreferrer">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+                    <span>Instagram: @big.dimension</span>
+                </a>
+                <a href="https://x.com/bigdimension_ai" target="_blank" rel="noopener noreferrer">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.39L6.47 22H3.35l7.25-8.29L2.98 2h6.4l4.42 5.84L18.9 2Zm-1.1 17.84h1.72L8.44 4.05H6.61l11.19 15.79Z"/></svg>
+                    <span>Twitter: @bigdimension_ai</span>
+                </a>
+                <a href="http://www.youtube.com/@BigDimension" target="_blank" rel="noopener noreferrer">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L16 12l-6.4 3.6Z"/></svg>
+                    <span>http://www.youtube.com/@BigDimension</span>
+                </a>
+                <a href="https://github.com/bigdimension" target="_blank" rel="noopener noreferrer">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.71 5.4-5.29 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+                    <span>GitHub: @bigdimension</span>
+                </a>
             </nav>
         </section>
     </main>
@@ -639,9 +727,10 @@
 
         function updatePageView() {
             const isAbout = window.location.hash === '#about';
-            document.body.dataset.view = isAbout ? 'about' : 'home';
+            const isContact = window.location.hash === '#contact';
+            document.body.dataset.view = isAbout ? 'about' : isContact ? 'contact' : 'home';
 
-            if (isAbout) {
+            if (isAbout || isContact) {
                 introScreen.classList.add('fade-out');
             } else {
                 introScreen.classList.remove('fade-out');
@@ -730,7 +819,7 @@
         }
 
         function startIntroTimer() {
-            if (window.location.hash === '#about') {
+            if (window.location.hash === '#about' || window.location.hash === '#contact') {
                 introScreen.classList.add('fade-out');
                 return;
             }
