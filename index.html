@@ -24,6 +24,11 @@
             overflow-x: hidden;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 88px;
+        }
+
         .site-header {
             position: relative;
             z-index: 100;
@@ -203,6 +208,71 @@
             letter-spacing: -0.02em;
         }
 
+        .about-section {
+            min-height: 100vh;
+            padding: clamp(72px, 8vw, 112px) 24px clamp(80px, 10vw, 140px);
+            background: #FFFFFF;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-family: 'Google Sans Flex', 'Google Sans', Arial, sans-serif;
+            font-size: clamp(3rem, 7vw, 5.25rem);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.055em;
+        }
+
+        .about-video-frame {
+            position: relative;
+            width: min(840px, calc(100% - 80px));
+            aspect-ratio: 16 / 9;
+            margin: clamp(44px, 6vw, 72px) auto 0;
+            overflow: hidden;
+            border-radius: 18px;
+            background: #0F172A;
+        }
+
+        .about-video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-video-play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 72px;
+            height: 72px;
+            transform: translate(-50%, -50%);
+            border: 0;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.82);
+            color: #FFFFFF;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+            transition: transform 180ms ease, background 180ms ease;
+        }
+
+        .about-video-play::before {
+            content: "";
+            display: block;
+            width: 0;
+            height: 0;
+            margin-left: 27px;
+            border-top: 13px solid transparent;
+            border-bottom: 13px solid transparent;
+            border-left: 20px solid #FFFFFF;
+        }
+
+        .about-video-play:hover,
+        .about-video-play:focus-visible {
+            transform: translate(-50%, -50%) scale(1.06);
+            background: #2563EB;
+        }
+
         /* --- ECRÃ DE INTRODUÇÃO (PRETO AZUL-ESCURO) --- */
         #intro-screen {
             position: fixed;
@@ -329,6 +399,33 @@
                 bottom: 10px;
                 font-size: 0.7rem;
             }
+
+            .about-section {
+                min-height: auto;
+                padding: 64px 16px 88px;
+            }
+
+            .about-section h2 {
+                font-size: clamp(2.4rem, 11vw, 3.5rem);
+            }
+
+            .about-video-frame {
+                width: 100%;
+                margin-top: 40px;
+                border-radius: 14px;
+            }
+
+            .about-video-play {
+                width: 58px;
+                height: 58px;
+            }
+
+            .about-video-play::before {
+                margin-left: 21px;
+                border-top-width: 10px;
+                border-bottom-width: 10px;
+                border-left-width: 16px;
+            }
         }
 
         @media (hover: none) {
@@ -367,6 +464,15 @@
                 <img class="protein-hero-image" src="/assets/galaxy.jpeg" alt="A spiral galaxy seen edge-on in space">
                 <figcaption class="galaxy-credit">NASA, ESA, J. Dalcanton et al. / Hubble (CC BY 4.0)</figcaption>
             </figure>
+        </section>
+        <section class="about-section" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About us</h2>
+            <div class="about-video-frame">
+                <video class="about-video" autoplay muted loop playsinline preload="metadata" aria-label="BigDimension video">
+                    <source src="/202612172039%20(1)%20-%20editado.mp4" type="video/mp4">
+                </video>
+                <button class="about-video-play" id="about-video-play" type="button" aria-label="Play video on YouTube" data-youtube-url="https://youtu.be/LoHEjMY8t9Y"></button>
+            </div>
         </section>
     </main>
 
@@ -479,6 +585,14 @@
                 introScreen.classList.add('fade-out');
             }, 3800);
         }
+
+        const aboutVideoPlay = document.getElementById('about-video-play');
+        aboutVideoPlay.addEventListener('click', () => {
+            const youtubeUrl = aboutVideoPlay.dataset.youtubeUrl;
+            if (youtubeUrl) {
+                window.open(youtubeUrl, '_blank', 'noopener,noreferrer');
+            }
+        });
 
         animateAtom();
         startIntroTimer();
