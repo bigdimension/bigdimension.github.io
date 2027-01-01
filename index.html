@@ -619,7 +619,7 @@
             <div class="header-actions">
                 <nav class="main-nav" aria-label="Primary navigation">
                     <a href="#about" aria-label="About"><span class="header-letter">A</span><span class="header-letter">b</span><span class="header-letter">o</span><span class="header-letter">u</span><span class="header-letter">t</span></a>
-                    <a href="projects.html" aria-label="Projects"><span class="header-letter">P</span><span class="header-letter">r</span><span class="header-letter">o</span><span class="header-letter">j</span><span class="header-letter">e</span><span class="header-letter">c</span><span class="header-letter">t</span><span class="header-letter">s</span></a>
+                    <a href="#projects" aria-label="Projects"><span class="header-letter">P</span><span class="header-letter">r</span><span class="header-letter">o</span><span class="header-letter">j</span><span class="header-letter">e</span><span class="header-letter">c</span><span class="header-letter">t</span><span class="header-letter">s</span></a>
                     <a href="#contact" aria-label="Contact"><span class="header-letter">C</span><span class="header-letter">o</span><span class="header-letter">n</span><span class="header-letter">t</span><span class="header-letter">a</span><span class="header-letter">c</span><span class="header-letter">t</span></a>
                 </nav>
             </div>
@@ -847,6 +847,39 @@
         animateAtom();
         startIntroTimer();
     </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const projectLink = document.querySelector('a[href="#projects"]');
+    if (!projectLink) return;
 
+    // Cria a página branca sobreposta
+    const overlay = document.createElement("div");
+    overlay.style.cssText = "position:fixed; inset:0; background:#FAFAFA; z-index:99999; display:none; flex-direction:column; justify-content:center; align-items:center; text-align:center; font-family:inherit; padding:20px;";
+    
+    overlay.innerHTML = `
+        <svg width="72" height="72" viewBox="0 0 84 84" fill="none" style="margin-bottom:24px;">
+            <circle cx="42" cy="42" r="34" stroke="#111" stroke-width="1" stroke-opacity="0.15" stroke-dasharray="3 4"/>
+            <ellipse cx="42" cy="42" rx="32" ry="12" transform="rotate(35 42 42)" stroke="#0047AB" stroke-width="1.5" stroke-opacity="0.75"/>
+            <ellipse cx="42" cy="42" rx="32" ry="12" transform="rotate(-35 42 42)" stroke="#0047AB" stroke-width="1.5" stroke-opacity="0.45"/>
+            <circle cx="42" cy="42" r="5" fill="#0047AB"/>
+        </svg>
+        <h2 style="font-size:1.8rem; font-weight:500; color:#111; margin:0 0 12px 0;">No current projects</h2>
+        <p style="font-size:1rem; color:#666; max-width:400px; margin:0 0 32px 0;">Our theoretical models are currently under validation. Published research will appear here soon.</p>
+        <button id="closeProjectsBtn" style="background:none; border:1px solid #0047AB; color:#0047AB; padding:10px 22px; border-radius:6px; font-size:0.9rem; cursor:pointer;">&larr; Back to home</button>
+    `;
+    document.body.appendChild(overlay);
+
+    // Abre ao clicar em Projects
+    projectLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        overlay.style.display = "flex";
+    });
+
+    // Fecha ao clicar em Back to home
+    document.getElementById("closeProjectsBtn").addEventListener("click", () => {
+        overlay.style.display = "none";
+    });
+});
+</script>
 </body>
 </html>
